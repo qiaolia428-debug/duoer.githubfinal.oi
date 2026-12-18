@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Handmade Crochet Doll Showcase</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: sans-serif;
+        }
+        body {
+            background-color: #fff3f7;
+            margin: 0;
+        }
+        .container {
+            display: flex;
+        }
+        /* 左侧菜单 */
+        .sidebar {
+            width: 180px;
+            background: #ffd6e3;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .sidebar h3 {
+            margin-top: 0;
+            color: #d14d72;
+        }
+        .sidebar button {
+            width: 100%;
+            padding: 10px;
+            margin: 6px 0;
+            border: none;
+            background: #ffffff;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            color: #d14d72;
+        }
+        .sidebar button:hover {
+            background: #ff9db3;
+            color: white;
+        }
+        /* 右侧内容区 */
+        .content-area {
+            flex: 1;
+            padding: 30px;
+        }
+        .content-area h2 {
+            color: #d14d72;
+        }
+        .anime-group {
+            display: none;
+        }
+        .anime-group.active {
+            display: block;
+        }
+        .doll-card {
+            background: white;
+            width: 260px;
+            padding: 15px;
+            border-radius: 12px;
+            margin: 10px;
+            display: inline-block;
+            vertical-align: top;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .doll-card img {
+            width: 100%;
+            border-radius: 8px;
+        }
+        .doll-card h4 {
+            margin: 10px 0 5px;
+            color: #d14d72;
+        }
+        .doll-card p {
+            font-size: 14px;
+            color: #666;
+            margin: 0;
+        }
+
+        /* 侧边旋转音乐按钮 */
+        .music-wrap {
+            position: fixed;
+            right: 25px;
+            top: 30px;
+            z-index: 999;
+        }
+        .music-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            background: #d14d72;
+            color: white;
+            font-size: 22px;
+            cursor: pointer;
+            animation: rotate 3s linear infinite;
+            animation-play-state: paused;
+        }
+        .music-btn.playing {
+            animation-play-state: running;
+        }
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- 悬浮旋转音乐按钮 -->
+    <div class="music-wrap">
+        <button class="music-btn" id="musicBtn">♪</button>
+    </div>
+
+    <div class="container">
+        <div class="sidebar">
+            <h3>Menu</h3>
+            <button onclick="showGroup('linkspace')">Love and Deepspace</button>
+            <button onclick="showGroup('sakura')">Cardcaptor Sakura</button>
+            <button onclick="showGroup('kimetsu')">Demon Slayer</button>
+        </div>
+        <div class="content-area">
+            <div id="linkspace" class="anime-group active">
+                <h2>Love and Deepspace</h2>
+                <div class="doll-card">
+                    <img src="linkspace-1.jpg" alt="doll">
+                    <h4>Theme Hair Clip</h4>
+                    <p>Handmade crochet theme hair clip.</p>
+                </div>
+                <div class="doll-card">
+                    <img src="linkspace-2.jpg" alt="doll">
+                    <h4>Small Christmas Tree Doll</h4>
+                    <p>Cute handmade Christmas tree ornament.</p>
+                </div>
+            </div>
+            <div id="sakura" class="anime-group">
+                <h2>Cardcaptor Sakura</h2>
+                <div class="doll-card">
+                    <img src="sakura-1.jpg" alt="doll">
+                    <h4>Sakura Doll</h4>
+                    <p>Handmade Sakura crochet doll.</p>
+                </div>
+                <div class="doll-card">
+                    <img src="sakura-2.jpg" alt="doll">
+                    <h4>Kero Doll</h4>
+                    <p>Cute Kero-chan crochet work.</p>
+                </div>
+            </div>
+            <div id="kimetsu" class="anime-group">
+                <h2>Demon Slayer</h2>
+                <div class="doll-card">
+                    <img src="kimetsu-1.jpg" alt="doll">
+                    <h4>Tomioka Giyuu Doll</h4>
+                    <p>Crochet doll of Water Hashira.</p>
+                </div>
+                <div class="doll-card">
+                    <img src="kimetsu-2.jpg" alt="doll">
+                    <h4>Kanao Tsuyuri Doll</h4>
+                    <p>Handmade Kanao crochet doll.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <audio id="bgm" src="bgm.mp3">
+
+    <script>
+        function showGroup(id) {
+            const allGroups = document.querySelectorAll('.anime-group');
+            allGroups.forEach(g => g.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+
+        const audio = document.getElementById('bgm');
+        const musicBtn = document.getElementById('musicBtn');
+        musicBtn.onclick = function () {
+            if (audio.paused) {
+                audio.play();
+                musicBtn.classList.add('playing');
+            } else {
+                audio.pause();
+                musicBtn.classList.remove('playing');
+            }
+        }
+    </script>
+</body>
+</html>
